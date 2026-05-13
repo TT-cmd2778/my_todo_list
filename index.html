@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>极简待办 | Todo List</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="bg-blur"></div>
+    <div class="container">
+        <h1>我的待办</h1>
+
+        <!-- 壁纸切换 + 自定义上传 -->
+        <div class="wallpaper-box">
+            <span>更换壁纸：</span>
+            <button class="wall-btn" data-bg="bg1">默认黑</button>
+            <button class="wall-btn" data-bg="bg2">深灰质感</button>
+            <button class="wall-btn" data-bg="bg3">暗蓝极简</button>
+            <button class="wall-btn" data-bg="bg4">暗黑纹理</button>
+            <label class="upload-wall-btn">
+        上传自定义壁纸
+                <input type="file" id="wallImageInput" accept="image/*" hidden>
+            </label>
+            <button class="wall-btn" id="resetWall">恢复默认壁纸</button>
+
+    <!-- 新增：壁纸模糊滑块 -->
+            <div class="ctrl-item">
+                <span>壁纸模糊</span>
+                <input type="range" id="blurSlider" min="0" max="20" value="8">
+            </div>
+    <!-- 新增：卡片深浅滑块 -->
+            <div class="ctrl-item">
+                <span>卡片深浅</span>
+                <input type="range" id="cardAlphaSlider" min="30" max="90" value="85">
+    </div>
+</div>
+        
+        <!-- 输入区域 -->
+        <div class="input-box">
+            <input type="text" id="todoInput" placeholder="输入新任务...">
+            <input type="date" id="deadlineInput" placeholder="截止日期">
+            <input type="file" id="imageInput" accept="image/*">
+        </div>
+
+        <!-- 优先级按钮 -->
+        <div class="priority-box">
+            <button class="priority-btn high" data-priority="high">高优先级</button>
+            <button class="priority-btn medium active" data-priority="medium">中优先级</button>
+            <button class="priority-btn low" data-priority="low">低优先级</button>
+            <button id="addBtn">添加任务</button>
+        </div>
+
+        <!-- 任务列表 -->
+        <ul id="todoList"></ul>
+    </div>
+
+    <script src="script.js"></script>
+    <!-- 图片放大弹窗 -->
+   <!-- 图片放大弹窗 -->
+    <div id="imgModal" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,0.85);z-index:9999;align-items:center;justify-content:center;">
+        <img id="modalImg" style="max-width:90%;max-height:90%;border-radius:8px;">
+    </div>
+</div>
+</body>
+</html>
